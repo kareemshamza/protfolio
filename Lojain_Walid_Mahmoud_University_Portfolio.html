@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090711" />
+  <title>Lojain Walid Mahmoud | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #090711;
+      --surface: #12101d;
+      --surface-2: #191529;
+      --text: #f6f3ff;
+      --muted: #aaa3bd;
+      --purple: #9b6cff;
+      --purple-2: #c2a5ff;
+      --line: rgba(194,165,255,.17);
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 80% 5%, rgba(111,65,190,.18), transparent 27rem),
+        radial-gradient(circle at 5% 45%, rgba(111,65,190,.10), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,7,17,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--purple-2); }
+    .nav-links { display:flex; gap:25px; align-items:center; color:var(--muted); font-size:.92rem; }
+    .nav-links a:hover { color: var(--purple-2); }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px 12px; }
+    .hero { min-height: 590px; display:grid; align-items:center; padding:90px 0 75px; }
+    .eyebrow { color:var(--purple-2); text-transform:uppercase; letter-spacing:3px; font-size:.78rem; font-weight:700; }
+    h1 { font-size:clamp(2.8rem, 7vw, 5.5rem); line-height:1.05; margin:18px 0; letter-spacing:-2px; }
+    h1 span { color:var(--purple-2); }
+    .hero p { max-width:650px; color:var(--muted); font-size:1.08rem; }
+    .hero-actions { display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 21px; border-radius:12px; font-weight:700; border:1px solid var(--line); transition:.2s; }
+    .btn.primary { background:linear-gradient(135deg,#8954e8,#6338b8); border-color:transparent; box-shadow:0 10px 30px rgba(137,84,232,.22); }
+    .btn:hover { transform:translateY(-3px); }
+    section { padding:76px 0; }
+    .section-head { margin-bottom:28px; }
+    .section-head small { color:var(--purple-2); text-transform:uppercase; letter-spacing:2px; font-weight:700; }
+    .section-head h2 { font-size:clamp(1.8rem,4vw,2.6rem); margin-top:7px; }
+    .section-head p { color:var(--muted); max-width:700px; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card {
+      background:linear-gradient(145deg,rgba(25,21,41,.96),rgba(17,15,28,.96));
+      border:1px solid var(--line); border-radius:18px; padding:25px; box-shadow:var(--shadow);
+    }
+    .card h3 { font-size:1.08rem; margin-bottom:10px; }
+    .card p, .card li { color:var(--muted); }
+    .tag-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
+    .tag { border:1px solid rgba(155,108,255,.28); color:#d8c8ff; background:rgba(155,108,255,.09); padding:7px 12px; border-radius:999px; font-size:.88rem; }
+    .timeline { border-left:2px solid rgba(155,108,255,.45); padding-left:22px; }
+    .timeline .card { margin-bottom:16px; }
+    .muted-note { font-size:.9rem; color:var(--muted); }
+    .contact-card { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); text-align:center; font-size:.88rem; }
+    @media (max-width:760px) {
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:72px; left:0; right:0; padding:18px 22px; background:#100d1b; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; }
+      .hero { min-height:520px; padding:75px 0; }
+      .grid { grid-template-columns:1fr; }
+      section { padding:58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">LOJAIN<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Personal Portfolio · 2026–2027</div>
+        <h1>Hello, I'm<br><span>Lojain Walid Mahmoud</span></h1>
+        <p>Second-year student in Computer and Information Technology. I’m interested in technology, digital learning, and building practical skills that can turn ideas into useful solutions.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#about">Explore My Portfolio</a>
+          <a class="btn" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <small>01 / About</small>
+          <h2>About Me</h2>
+          <p>A little introduction to my background, interests, and learning journey.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Who I Am</h3>
+            <p>My name is Lojain Walid Mahmoud, and I am a second-year student in the Computer and Information Technology department. I am interested in learning how technology can solve everyday problems and create useful opportunities.</p>
+          </article>
+          <article class="card">
+            <h3>My Personal Profile</h3>
+            <p>I consider myself a motivated learner who is willing to explore new ideas, develop new abilities, and learn from different experiences. I value patience, responsibility, curiosity, and consistent effort.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <small>02 / Skills</small>
+          <h2>Technical Skills & Interests</h2>
+          <p>Areas I am interested in exploring and developing during my academic journey.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Personal Skills</h3>
+            <div class="tag-list">
+              <span class="tag">Communication</span><span class="tag">Teamwork</span>
+              <span class="tag">Time Management</span><span class="tag">Organization</span>
+              <span class="tag">Self-Learning</span><span class="tag">Responsibility</span>
+              <span class="tag">Critical Thinking</span><span class="tag">Problem-Solving</span>
+              <span class="tag">Adaptability</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Technical Interests</h3>
+            <div class="tag-list">
+              <span class="tag">Computer Applications</span><span class="tag">Programming Fundamentals</span>
+              <span class="tag">Digital Tools</span><span class="tag">Information Technology</span>
+              <span class="tag">New Technologies</span>
+            </div>
+            <p class="muted-note" style="margin-top:17px">These are the technical areas listed in my academic portfolio as interests, and I aim to keep developing them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <small>03 / Education</small>
+          <h2>Education</h2>
+          <p>My current academic stage.</p>
+        </div>
+        <div class="timeline">
+          <article class="card">
+            <h3>University Education</h3>
+            <p><strong style="color:#eee8ff">Field:</strong> Computer and Information Technology</p>
+            <p><strong style="color:#eee8ff">Level:</strong> Second-Year Student</p>
+            <p><strong style="color:#eee8ff">Academic Year:</strong> 2026–2027</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <small>04 / Experience</small>
+          <h2>Projects & Activities</h2>
+          <p>I look forward to applying what I learn through academic assignments, practical projects, workshops, and collaborative activities.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Projects</h3>
+            <p>Project details will be added as I complete practical and academic work.</p>
+            <div class="tag-list"><span class="tag">Coming Soon</span></div>
+          </article>
+          <article class="card">
+            <h3>Activities & Certificates</h3>
+            <p>Workshops, student activities, courses, and certificates can be added here when available.</p>
+            <div class="tag-list"><span class="tag">Learning Journey</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container">
+        <div class="section-head">
+          <small>05 / Future</small>
+          <h2>Goals & Future Plans</h2>
+        </div>
+        <div class="card">
+          <p>My goal is to build a strong foundation in computer and information technology, improve my technical and communication skills, and gain practical experience.</p>
+          <div class="tag-list">
+            <span class="tag">Strengthen IT Knowledge</span><span class="tag">Practice Programming</span>
+            <span class="tag">Improve Teamwork</span><span class="tag">Join Workshops</span>
+          </div>
+          <p style="margin-top:18px">I am committed to improving myself, learning from challenges, and working toward my ambitions. Every step in learning matters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <small>06 / Contact</small>
+          <h2>Contact Me</h2>
+          <p>Contact details can be added here.</p>
+        </div>
+        <div class="card contact-card">
+          <div>
+            <h3>Lojain Walid Mahmoud</h3>
+            <p>Computer and Information Technology · Second Year</p>
+            <p class="muted-note">Email, phone number, and professional links were not included in the provided source.</p>
+          </div>
+          <a class="btn primary" href="#home">Back to Top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026–2027 Lojain Walid Mahmoud · Personal Academic Portfolio</div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
